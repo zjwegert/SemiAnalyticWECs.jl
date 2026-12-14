@@ -80,7 +80,7 @@ function solve_submerged_plate_3d(ω::Real, A::Real, χ::Real, H::Real,
   # Conservation of energy (plane wave only)
   r_x = @. sqrt(Xd_in^2+Yd_in^2);
   theta_x = @. atan(Yd_in,Xd_in);
-  f(θ) = -k^3*sinh(k*H)*sinh(k*(H-h))/(ω*(2*k*H+sinh(2*k*H)))*transpose(sigma)*(exp.(-im*k*Diagonal(r_x)*cos.(theta_x.-θ))*δx^2);
+  f(θ) = -k^3*sinh(k*H)*sinh(k*(H-h))/(A*ω*(2*k*H+sinh(2*k*H)))*transpose(sigma)*(exp.(-im*k*Diagonal(r_x)*cos.(theta_x.-θ))*δx^2);
   scs = 1/π*hquadrature(abs2 ∘ f, χ-π,χ+π)[1]
   ecs = -2real(f(χ))
 

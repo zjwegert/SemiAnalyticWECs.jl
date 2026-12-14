@@ -1,0 +1,1 @@
+To generate the results in the paper, run `@run_all.jl` followed by `@create_figures.jl`. Visualisations of the displacement fields are created using Paraview.
